@@ -1,0 +1,16 @@
+monolog:
+    channels: [deprecation]
+    handlers:
+        main:
+            type: stream
+            path: php://stderr
+            level: info
+            channels: ["!event", "!deprecation", "!doctrine"]
+            formatter: monolog.formatter.json
+
+when@test:
+    monolog:
+        handlers:
+            main:
+                type: stream
+                path: "%kernel.logs_dir%/test.log"

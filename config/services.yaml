@@ -1,0 +1,15 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/Dto/'
+            - '../src/Migrations/'
+            - '../src/Kernel.php'
+
+    Predis\Client:
+        arguments: ['%env(REDIS_URL)%']
